@@ -22,6 +22,46 @@ edits. Sized for a 12GB GPU.
 The engine image must be `ghcr.io/isannai/sd:0.3.0` or later (the profile uses
 `latest`). Older images cannot do masked edits.
 
+## If the node blocks recipes
+
+A recipe drives the node's own CLI, so every node has a **recipe policy** that
+decides which commands a recipe may call. A new node allows them by default. A
+node whose operator set `--default deny` blocks every command no rule allows -
+and then this recipe stops at its first line, before anything is downloaded or
+changed:
+
+```
+[1/19] ✗ recipe policy: `func read` is blocked — default deny
+```
+
+A recipe cannot lift this itself: the command that would change the policy is
+blocked like every other line, and a recipe that could open its own gate would
+make the gate pointless. **The operator has to allow it.**
+
+Check first - nothing runs:
+
+```
+isann policy list --rule recipe
+isann recipe exec install-sd-flux3-klein -dry-run
+```
+
+`(def) deny` in the list means default deny; `!! DENY` under a plan line marks a
+statement that would be refused, with the reason.
+
+Then open only what this recipe calls:
+
+```
+isann policy add --rule recipe --allow "func.read,auth.unlock,rv.*,mesh.*,engine.pull,profile.*,model.pull,docker.*"
+```
+
+or allow by default for the install and put it back afterwards:
+
+```
+isann policy add --rule recipe --default allow
+isann recipe exec install-sd-flux3-klein
+isann policy add --rule recipe --default deny
+```
+
 ## Three files, not one
 
 Klein is a bare diffusion transformer. It reads the prompt through a separate LLM
