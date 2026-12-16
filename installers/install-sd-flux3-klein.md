@@ -45,10 +45,8 @@ asks for a login. Pictures drawn with it match the ones drawn with BFL's
 
 ```
 isann infer run --engine sd --prompt "a red apple on a table" --size 1024x1024 -wait --out apple.png
-isann infer run --engine sd --images bg.png,person.png \
-  --prompt "Place the person from the second image into the room from the first image" -wait --out run.png
-isann infer run --engine sd --image bg.png --image person.png --mask mask.png --strength 0.8 \
-  --prompt "Put the person from the second image in the white area of the first image" -wait --out edit.png
+isann infer run --engine sd --images bg.png,person.png --prompt "Place the person from the second image into the room from the first image" -wait --out run.png
+isann infer run --engine sd --image bg.png --image person.png --mask mask.png --strength 0.8 --prompt "Put the person from the second image in the white area of the first image" -wait --out edit.png
 ```
 
 - Up to 8 pictures; the prompt names them by order ("first image", "second image").
