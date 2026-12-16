@@ -95,7 +95,11 @@ mesh on station;
 # the folder, including its .env - the profile below writes that again.
 engine pull https://github.com/isannai/engines/tree/b567c7e5415777b54e0f945f566c7667707adc56/sd --name sd -force;
 
-profile pull https://github.com/isannai/profiles/blob/8b6367dfa6abd4131c4fb8384e71fca3ceba8c29/sd/flux3-klein.env --engine sd --name flux3-klein;
+# -force on purpose: a node that already has a profile named flux3-klein (one
+# written by hand before this recipe existed) would otherwise keep it - pull
+# answers [skip] - and run with that profile's model paths, which need not
+# match the three pulls below.
+profile pull https://github.com/isannai/profiles/blob/8b6367dfa6abd4131c4fb8384e71fca3ceba8c29/sd/flux3-klein.env --engine sd --name flux3-klein -force;
 profile use --engine sd --name flux3-klein;
 
 # About 10.8 GB in all. Each pull checks the file's sha256 before it is kept.
